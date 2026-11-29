@@ -10,12 +10,12 @@
 
 SINGLE:
   namespace: ""
-  com_port: "usb-ROBOTIS_OpenRB-150_xxxxxxxx" # REPLACE WITH YOUR ID
+  com_port: "usb-ROBOTIS_OpenRB-150_BF8695AA5157375037202020FF0D1C2B-if00" # REPLACE WITH YOUR ID
   num_arm_joints: 7
   joint_signs: [1, -1, 1, -1, 1, 1, 1]
   gripper: true
   assembly_offsets: [0.000, 0.000, 3.142, 3.142, 3.142, 4.712, 0.000] # rad
-  gripper_range_rad: [2.00, 3.22]
+  gripper_range_rad: [3.823, 5.043]
   baudrate: 57600          # bus speed; unique-sample ceiling
   publishing_rate: 25      # ROS publish Hz
   # Optional Dynamixel control parameters for all arm joints (+ gripper):
