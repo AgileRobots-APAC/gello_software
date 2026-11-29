@@ -119,6 +119,7 @@ void JointImpedanceController::jointStateCallback_(const sensor_msgs::msg::Joint
 CallbackReturn JointImpedanceController::on_init() {
   try {
     auto_declare<std::string>("arm_id", "");
+    auto_declare<double>("k_alpha", 0.99);
     auto_declare<std::vector<double>>("k_gains", {});
     auto_declare<std::vector<double>>("d_gains", {});
   } catch (const std::exception& e) {
