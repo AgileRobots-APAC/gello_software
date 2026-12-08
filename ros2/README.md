@@ -151,8 +151,6 @@ cd /workspace/ros2
 colcon build
 ```
 
-#### Step 2.1: Configure the assembly offsets for Diana GELLO
-
 The Diana GELLO supports the following follower robots:
 
 - `diana3`: Agile Robots Diana3.
@@ -161,30 +159,27 @@ The Diana GELLO supports the following follower robots:
 Diana3 and Diana7G2 use the same reference joint angles and joint signs
 for the calibration configurations described below.
 
-Use the `get_offsets.py` script in
-`/ros2/src/diana_gello_state_publisher/scripts/` to determine the
-`assembly_offsets` and `gripper_range_rad` parameters for your specific
-assembly.
+- `joint_signs`: `1 -1 1 1 1 -1 1` for the Diana GELLO.
+- `assembly_offsets`: As determined with the calibration routine.
+- `gripper_range_rad`: The joint angles corresponding to a fully open
+  and fully closed gripper.
 
-The following joint signs are used for Diana GELLO:
+Use the `get_offsets.py` script in `/ros2/src/diana_gello_state_publisher/scripts/`
+to determine the `assembly_offsets` and `gripper_range_rad` parameters
+for your specific assembly.
 
-- `joint_signs`: `1 -1 1 1 1 -1 1`
+3. Move the GELLO arm(s) to the calibration pose, depending on whether
+   it is a single-arm standard mounting or dual-arm side mounting.
 
-1. Move the GELLO arm(s) to the corresponding calibration pose,
-   depending on the mounting configuration.
+4. Run the script:
 
-2. Run the script:
-
-    > 💡 The `start-joints` argument specifies the reference joint
-    > angles in radians. The `joint-signs` argument specifies the
-    > rotation direction of each joint.
-    >
+    > 💡 The `start-joints` argument of the script can be adjusted if
+    > you want to use a different calibration pose.
     > The following commands use Diana7G2 as an example.
     > For Diana3, replace `--robot-type diana7g2` with
     > `--robot-type diana3`.
 
     - Single arm (standard mounting):
-
       ```bash
       cd /workspace/ros2/src/diana_gello_state_publisher/scripts/
       python3 get_offsets.py \
@@ -196,7 +191,6 @@ The following joint signs are used for Diana GELLO:
       ```
 
     - Dual arm left (side mounting):
-
       ```bash
       cd /workspace/ros2/src/diana_gello_state_publisher/scripts/
       python3 get_offsets.py \
@@ -208,7 +202,6 @@ The following joint signs are used for Diana GELLO:
       ```
 
     - Dual arm right (side mounting):
-
       ```bash
       cd /workspace/ros2/src/diana_gello_state_publisher/scripts/
       python3 get_offsets.py \
@@ -219,16 +212,16 @@ The following joint signs are used for Diana GELLO:
           --port /dev/serial/by-id/<your_right_com_port_id>
       ```
 
-    For dual-arm configurations, calibrate the left and right GELLO
-    arms separately using their corresponding serial ports.
-
-Use the output of the `get_offsets.py` script to update the values
-in your GELLO configuration file located in
+Use the output of the `get_offsets.py` script to update the values in
+your GELLO configuration file located in
 `/workspace/ros2/src/diana_gello_state_publisher/config/`.
 
-If the Dynamixel chain was provisioned to 115200 (or 1 Mbps),
-pass `--baudrate 115200` (or `1000000`).
-The script default is 57600 and does not scan.
+For dual-arm configurations, calibrate the left and right GELLO arms
+separately using their corresponding serial ports.
+
+If the Dynamixel chain was provisioned to 115200 (or 1 Mbps), pass
+`--baudrate 115200` (or `1000000`). The script default is 57600
+and does not scan.
 
 Rebuild the project to ensure the updated configuration is applied:
 
@@ -240,8 +233,6 @@ source install/setup.bash
 
 Verify the published joint positions and joint directions before
 enabling follower robot control.
-
-
 
 
 #### Step 3: Launch the GELLO publisher:
