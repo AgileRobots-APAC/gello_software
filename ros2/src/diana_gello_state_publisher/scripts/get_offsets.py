@@ -30,7 +30,7 @@ class Args:
     baudrate: int = 57600
     """Host serial baudrate matching the Dynamixel chain (57600 factory, 115200 after provision)."""
 
-    robot_type: str = "fr3"
+    robot_type: str = "diana7g2"
     """Follower robot type: fr3, diana3, diana7, or diana7g2 (copied to the printed config)."""
 
     def __post_init__(self):
