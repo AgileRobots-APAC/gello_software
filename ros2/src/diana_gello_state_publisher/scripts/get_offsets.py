@@ -18,10 +18,10 @@ class Args:
     port: str = "/dev/ttyUSB0"
     """The port that GELLO is connected to."""
 
-    start_joints: Tuple[float, ...] = (0.0, 0.0, 0.0, -1.571, 0.0, 1.571, 0.0)
+    start_joints: Tuple[float, ...] = (0.0, 0.0, 0.0, 1.571, 0.0, 1.571, 0.0)
     """The joint angles that the GELLO is placed in at (in radians)."""
 
-    joint_signs: Tuple[int, ...] = (1, -1, 1, -1, 1, 1, 1)
+    joint_signs: Tuple[int, ...] = (1, -1, 1, 1, 1, -1, 1)
     """Sign multipliers for each joint to account for motor direction."""
 
     gripper: bool = True
