@@ -4,3 +4,6 @@
 [submodule "third_party/DynamixelSDK"]
 	path = third_party/DynamixelSDK
 	url = https://github.com/ROBOTIS-GIT/DynamixelSDK.git
+[submodule "ros2/src/diana_follower_controllers"]
+	path = ros2/src/diana_follower_controllers
+	url = https://github.com/AgileRobots-APAC/diana_follower_controllers.git
